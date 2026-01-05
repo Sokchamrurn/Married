@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Our Wedding</title>
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Poppins", sans-serif;
+    color: #333;
+    background: #fff8f5;
+    overflow-x: hidden;
+  }
+
+  header {
+    height: 100vh;
+    background: linear-gradient(to bottom right, #ffb6c1, #ffd1dc);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  h1 {
+    font-size: 3.2rem;
+    animation: fadeSlide 2.5s ease forwards;
+  }
+
+  .names {
+    font-size: 1.6rem;
+    margin-top: 10px;
+    letter-spacing: 2px;
+    animation: fadeIn 3s ease forwards;
+  }
+
+  .date {
+    margin-top: 20px;
+    font-size: 1.2rem;
+    opacity: .8;
+  }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Floating hearts animation */
+  .heart {
+    position: absolute;
+    color: #ff4d6d;
+    font-size: 18px;
+    animation: float 6s linear infinite;
+    opacity: 0.7;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0) scale(1); opacity: .8; }
+    100% { transform: translateY(-120vh) scale(1.6); opacity: 0; }
+  }
+
+  section {
+    padding: 60px 20px;
+    max-width: 900px;
+    margin: auto;
+  }
+
+  .card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+    box-shadow: 0 15px 25px rgba(0,0,0,.08);
+    opacity: 0;
+    transform: translateY(30px);
+    transition: .6s ease;
+  }
+
+  .card.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  footer {
+    text-align: center;
+    padding: 30px;
+    font-size: .9rem;
+    opacity: .7;
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>We’re Getting Married</h1>
+  <div class="names">Sokchamrurn & Partner Name</div>
+  <div class="date">March 20, 2026 — Phnom Penh</div>
+</header>
+
+<section>
+  <div class="card">
+    <h2>Our Story</h2>
+    <p>
+      From the first hello to forever — thank you for being part of our journey.
+      We are excited to celebrate our love with family and friends.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Wedding Details</h2>
+    <p><strong>Location:</strong> Wedding Hall, Phnom Penh</p>
+    <p><strong>Time:</strong> Ceremony 10:00 AM | Reception 6:00 PM</p>
+  </div>
+
+  <div class="card">
+    <h2>RSVP (Offline)</h2>
+    <p>
+      Since this website works offline, please confirm with us by phone or message.
+    </p>
+  </div>
+</section>
+
+<footer>
+  With love — thank you for celebrating with us ❤️
+</footer>
+
+<script>
+  // Floating hearts
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = 4 + Math.random() * 4 + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 8000);
+  }
+  setInterval(createHeart, 500);
+
+  // Reveal cards on scroll
+  const cards = document.querySelectorAll(".card");
+  const reveal = () => {
+    const trigger = window.innerHeight * 0.9;
+    cards.forEach(card => {
+      const top = card.getBoundingClientRect().top;
+      if (top < trigger) card.classList.add("show");
+    });
+  };
+  window.addEventListener("scroll", reveal);
+  reveal();
+</script>
+
+</body>
+</html>
